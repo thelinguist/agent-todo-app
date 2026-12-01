@@ -41,6 +41,16 @@ bun run test:api     # Bruno API tests against the built backend
 bun run test:e2e     # Playwright (see below)
 ```
 
+### PR checks (Danger)
+
+Every pull request also runs [Danger](https://danger.systems/js/) with [`@thelinguist/danger-rules`](https://www.npmjs.com/package/@thelinguist/danger-rules) (`dangerfile.ts`, `.github/workflows/danger.yml`). It fails the `Danger` check on an empty PR description or an added `console.log(`/`debugger`/`.only(`, and warns on a non-semantic title, a PR not targeting `main`, a large diff, source changes without tests, and `package.json` changes without `bun.lock`. It posts one comment explaining each finding.
+
+To preview the result on your branch before pushing:
+
+```sh
+npx danger local --base main
+```
+
 ### End-to-end tests
 
 Install the browser once with `bunx playwright install --with-deps chromium` in `frontend/`. By default `test:e2e` starts the local backend and frontend. To test a deployed app, set `E2E_BASE_URL`:
